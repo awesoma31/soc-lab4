@@ -1,0 +1,6 @@
+lab04/
+.Xil/
+*.jou
+*.log
+*.out
+hls/matmul/
