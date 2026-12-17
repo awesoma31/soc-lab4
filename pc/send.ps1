@@ -1,8 +1,12 @@
 param(
     [Parameter(Mandatory = $true)][string]$Port,
-    [string]$File = (Join-Path $PSScriptRoot 'input.txt'),
+    [string]$File,
     [int]$Baud = 115200
 )
+
+$ErrorActionPreference = 'Stop'
+
+if (-not $File) { $File = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'input.txt' }
 
 $text = Get-Content $File -Raw
 $in = @([regex]::Matches($text, '\d+') | ForEach-Object { [int]$_.Value })

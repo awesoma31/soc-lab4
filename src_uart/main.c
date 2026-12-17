@@ -138,6 +138,10 @@ static void read_matrices(void)
     for (i = 0; i < N; i++)
         for (j = 0; j < N; j++)
             B[i][j] = read_number();
+
+    usleep(POLL_US);
+    while (!XUartLite_IsReceiveEmpty(UART_ADDR))
+        XUartLite_RecvByte(UART_ADDR);
 }
 
 static void print_result(u32 mode)
